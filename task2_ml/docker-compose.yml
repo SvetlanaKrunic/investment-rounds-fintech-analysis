@@ -1,0 +1,23 @@
+services:
+  ml-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: investment_rounds_ml
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount data folder so model can access CSV without rebuilding image
+      - ../data:/app/data:ro
+      # Mount model folder so trained model persists outside container
+      - ./model:/app/model
+    environment:
+      DATA_PATH: /app/data/python_task_data.csv
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped

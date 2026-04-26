@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# ML model artifacts – stored on HuggingFace Hub, not in Git
+# Regenerate locally: python task2_ml/train.py
+task2_ml/model/*.pkl
+task2_ml/model/*.json
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
